@@ -11,7 +11,7 @@ The output data from any task may be used by subsequent tasks and/or stored in t
 Many (if not all) of the tasks need access to the parameters containers. This access is provided by the member of the FairRunAna, the object of FairRuntimeDb class. 
 
 
-![Alt text](FairRunAnaScheme.png)
+![Alt text](http://https://raw.githubusercontent.com/wiki/karabowi/FairRoot/images/FairRunAnaScheme.png)
 
 Few examples of input/output file combination:
 
