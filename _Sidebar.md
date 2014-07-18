@@ -1,0 +1,4 @@
+- [[Home|Home]]
+- [[License|License]]
+- [[Getting started|Getting started]]
+  - [[Project template|Project template]]
