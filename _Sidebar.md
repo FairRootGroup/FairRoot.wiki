@@ -2,3 +2,6 @@
 - [[License|License]]
 - [[Getting started|Getting started]]
   - [[Project template|Project template]]
+  - [[Data simulation|Data simulation]]
+  - [[Data analysis|Data analysis]]
+  - [[Time based simulation|Time based simulation]]
