@@ -23,9 +23,14 @@ Data will be stored in ROOT tree with branches defined in Register() of an unpac
 
 # Steering macro
 ### 1. Create data source
+Reading from a local lmd-file:
 ~~~~~~~~~~~~~~~~~~~~~~~
 FairLmdSource* source = new FairLmdSource();
 source->AddFile("filename.lmd");
+~~~~~~~~~~~~~~~~~~~~~~~
+Connecting to the remote-event-server
+~~~~~~~~~~~~~~~~~~~~~~~
+FairRemoteSource* source = new FairRemoteSource("node_name");
 ~~~~~~~~~~~~~~~~~~~~~~~
 ### 2. Create unpacker(s) and add them to source
 ~~~~~~~~~~~~~~~~~~~~~~
