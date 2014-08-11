@@ -26,9 +26,11 @@ Data will be stored in ROOT tree with branches defined in Register() of an unpac
 Reading from a local lmd-file:
 ~~~~~~~~~~~~~~~~~~~~~~~
 FairLmdSource* source = new FairLmdSource();
-source->AddFile("filename.lmd");
+source->AddFile("filename1.lmd");
+source->AddFile("filename2.lmd");
+...
 ~~~~~~~~~~~~~~~~~~~~~~~
-Connecting to the remote-event-server
+Connecting to the remote-event-server:
 ~~~~~~~~~~~~~~~~~~~~~~~
 FairRemoteSource* source = new FairRemoteSource("node_name");
 ~~~~~~~~~~~~~~~~~~~~~~~
