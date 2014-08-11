@@ -1,11 +1,12 @@
 # General information
 ## Data sources
 Unpacking and analysis of experimental data is to be performed using an instance of the FairRunOnline class.
-Multiple types of data source (remote-event-server, local LMD file, etc.) are supported by inheritance from the base abstract class FairSource. Such derived objects (FairRemoteSource, FairLmdSource) have to override following member functions:
+
+Multiple types of data source (remote-event-server, local LMD file, etc.) are supported by deriving from the base abstract class FairSource. Such derived objects (FairRemoteSource, FairLmdSource) have to override following member functions:
 ~~~~~~~~~~~~~~~~~~~~~~
-virtual Bool_t Init();     // initialisation of the source
-virtual Int_t ReadEvent(); // data parsing
-virtual void Close();      // close file, socket, etc.
+virtual Bool_t Init();      // initialisation of the source
+virtual Int_t  ReadEvent(); // data parsing
+virtual void   Close();     // close file, socket, etc.
 ~~~~~~~~~~~~~~~~~~~~~~
 ## Unpackers
 A detector-specific unpacker (derived from the abstract class FairUnpack), parses and converts data subset from a source into ROOT objects. Unpacker has to override member functions:
@@ -13,11 +14,11 @@ A detector-specific unpacker (derived from the abstract class FairUnpack), parse
 public:
  virtual Bool_t Init();                            // initialisation
  virtual Bool_t DoUnpack(Int_t *data, Int_t size); // data - pointer to a sub-event, size - data size in double words
- virtual void Reset();                             // clear data structures
+ virtual void   Reset();                           // clear data structures
 protected:
- virtual void Register();                          // register data structures
+ virtual void   Register();                        // register data structures (using FairRootManager)
 ~~~~~~~~~~~~~~~~~~~~~~
-MBS parameters of the detector (type, sub-type, crate, etc.) have to be set in the standard constructor of the FairUnpack. Using values of these parameters, the framework takes care of matching between sub-events in the data stream and user-specified unpackers.
+MBS parameters of a detector (type, sub-type, crate, etc.) have to be set in the call to standard constructor of the FairUnpack. Using values of these parameters, the framework takes care of matching between sub-events in the data stream and user-specified unpackers.
 ## Output
 Data will be stored in ROOT tree with branches defined in Register() of an unpacker class. Using the task mechanism of FairRoot, one can perform further data analysis on the fly or in a separate macro.
 
@@ -34,6 +35,7 @@ Connecting to the remote-event-server:
 ~~~~~~~~~~~~~~~~~~~~~~~
 FairRemoteSource* source = new FairRemoteSource("node_name");
 ~~~~~~~~~~~~~~~~~~~~~~~
+"node_name" - name of the machine with running remote-event-server (mrevserv64)
 ### 2. Create unpacker(s) and add them to source
 ~~~~~~~~~~~~~~~~~~~~~~
 // NeuLAND MBS parameters -------------------------------
