@@ -35,7 +35,9 @@ Short_t subType = 9400;
 Short_t procId = 10;
 Short_t subCrate = 1;
 Short_t control = 3;
-source->AddUnpacker(new R3BLandUnpack("", type, subType, procId, subCrate, control));
+R3BLandUnpack *unpacker = new R3BLandUnpack("", type, subType,
+                                            procId, subCrate, control);
+source->AddUnpacker(unpacker);
 ~~~~~~~~~~~~~~~~~~~~~~
 ### 3. Steering object and run-time database
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -49,5 +51,7 @@ parOut->open("params.root");
 rtdb->setFirstInput(parOut);
 rtdb->saveOutput();
 rtdb->print();
-run->Run(1000, 0);
+Int_t nEvents = 1000;
+run->Run(nEvents, 0);
 ~~~~~~~~~~~~~~~~~~~~~~
+In case a negative value is set in number of events, the event loop will continue until end of file is reached, or until CTRL+C interrupt is detected (e.g. when using remote-event-server as a data source).
