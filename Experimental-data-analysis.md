@@ -7,3 +7,8 @@ A detector-specific unpacker (derived from the abstract class FairUnpack), parse
 Data will be stored in ROOT tree with branches defined in Register() of an unpacker class. Using the task mechanism of FairRoot, one can perform further data analysis on the fly or in a separate macro.
 
 # Steering macro
+### 1. Create data source
+~~~~~~~~~~~~~~~~~~~~~~~
+FairLmdSource* source = new FairLmdSource();
+source->AddFile("filename.lmd");
+~~~~~~~~~~~~~~~~~~~~~~~
