@@ -8,19 +8,33 @@ virtual Bool_t Init();      // initialisation of the source
 virtual Int_t  ReadEvent(); // data parsing
 virtual void   Close();     // close file, socket, etc.
 ~~~~~~~~~~~~~~~~~~~~~~
+The instance of a source is the parameter in the standard constructor of FairRunOnline.
 ## Unpackers
 A detector-specific unpacker (derived from the abstract class FairUnpack), parses and converts data subset from a source into ROOT objects. Unpacker has to override member functions:
 ~~~~~~~~~~~~~~~~~~~~~~
 public:
  virtual Bool_t Init();                            // initialisation
- virtual Bool_t DoUnpack(Int_t *data, Int_t size); // data - pointer to a sub-event, size - data size in double words
+ virtual Bool_t DoUnpack(Int_t *data, Int_t size); // data - pointer to an MBS sub-event, size - data size in double words
  virtual void   Reset();                           // clear data structures
 protected:
  virtual void   Register();                        // register data structures (using FairRootManager)
 ~~~~~~~~~~~~~~~~~~~~~~
 MBS parameters of a detector (type, sub-type, crate, etc.) have to be set in the call to standard constructor of the FairUnpack. Using values of these parameters, the framework takes care of matching between sub-events in the data stream and user-specified unpackers.
+
+Unpackers, created in the macro, are to be added to the source using FairSource::AddUnpacker(FairUnpack*) member function.
+
 ## Output
-Data will be stored in ROOT tree with branches defined in Register() of an unpacker class. Using the task mechanism of FairRoot, one can perform further data analysis on the fly or in a separate macro.
+Data will be stored in ROOT tree with branches defined in Register() of an unpacker class:
+~~~~~~~~~~~~~~~~~~~~~~
+fRawData = new TClonesArray("R3BLandRawHit");
+FairRootManager* fMan = FairRootManager::Instance();
+fMan->Register("LandRawHit", "Land", fRawData, kTRUE);
+~~~~~~~~~~~~~~~~~~~~~~
+Using the task mechanism of FairRoot, one can perform further data analysis on the fly or in a separate macro. In the Init() member function of an analysis task one should use:
+~~~~~~~~~~~~~~~~~~~~~~
+FairRootManager* fMan = FairRootManager::Instance();
+fLandRawHit = (TClonesArray*)fMan->GetObject("LandRawHit");
+~~~~~~~~~~~~~~~~~~~~~~
 
 # Steering macro
 ### 1. Create data source
