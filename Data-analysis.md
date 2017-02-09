@@ -19,53 +19,53 @@ Few examples of input/output file combination:
 
 * simplest one with one input and one output:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->SetInputFile(“file0”);
 fRunAna->SetOutput(“output0”);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 * chain many input files with AddFile(). 
 The events will be analysed from one file after another (file1, file2, and so on if more). 
 The output file will contain as many events as the sum of events in all input files:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->SetInputFile(“file1”);
 fRunAna->AddFile(“file2”);
 fRunAna->SetOutput(“output1”);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 * add friends to input file chain. 
 Each friend file is checked against the folder structure of the existing friend chains. 
 If the structure matches, the friend file is added to the matching friend chain. 
 If the structure of the new friend file is not matching any friend chain, another friend chain is created:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->SetInputFile(“file0”);
 fRunAna->AddFile(“file1”);
 fRunAna->AddFile(“file2”);
 fRunAna->AddFriend(“output0”);
 fRunAna->AddFriend(“output1”);
 fRunAna->SetOutput(“finalOut”);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 * it is possible to analyse all or only some part of the input events with:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->Run(firstEventToAnalyze,lastEventToAnalyze) 
 fRunAna->Run(eventNumberToAnalyze);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 but 
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->Run(0,0); 
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 will analyse all events in input
 
 * if different sources of input has been simulated and have to be analysed together (f.e. background and signal have been generated separately and have to be mixed to obtain realistic results), FairRunAna may RunMixed(). The input is set:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->SetBackgroundFile(“background_a”);
 fRunAna->AddBackgroundFile(“background_b”);
 fRunAna->SetSignalFile(“signal1_a”,1);
@@ -73,12 +73,12 @@ fRunAna->AddSignalFile(“signal1_b”,1);
 fRunAna->SetSignalFile(“signal2_a”,2);
 fRunAna->AddSignalFile(“signal2_b”,2);
 fRunAna->SetOutput(“outputMixed”);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 * when  mixing inputs from different sources, one should use:
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->RunMixed(firstEventToAnalyze,lastEventToAnalyze)
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 &#8618; [Back to home](Home)
