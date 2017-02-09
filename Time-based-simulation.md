@@ -9,10 +9,10 @@ Running of the time based simulation is triggered via functions in FairRunAna.
 One may simulate events’ start times according to Poissonian distribution (with a mean time between events as the parameter) 
 or with a constant probability between given minimum and maximum times: 
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fRunAna->SetEventMeanTime(Double_t mean);
 fRunAna->SetEventTimeInterval(Double_t min, Double_t max);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 The standard way of running analysis is quite strictly event-based. Data from each event are processed separately and independently from data in other events. The simulation of a continuous data stream requires combining data from different events. It is achieved with the help of individual data handlers that derive from FairWriteoutBuffer.
 
@@ -20,9 +20,9 @@ The standard way of storing data by tasks are to register the output TClonesArra
 
 The tasks designed to run in the time based mode are creating instance of the MyDataWriteoutBuffer in the initialisation stage. The data are added to the MyDataWriteoutBuffer with the StartTime and EndTime.
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 fMyDataWriteoutBuffer->FillNewData(MyData,StartTime,EndTime);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 The StartTime and EndTime indicate the time, when the MyData can be influenced by or can influence the later coming data. If such thing happen, i.e. if there will come a new data with StartTime laying between MyData’s StartTime and EndTime, then MyDataWriteoutBuffer::Modify() function will be called. This, very detector-specific function, defines the way the two conflicting data are modified.
 
@@ -36,19 +36,19 @@ It is advisable to write a MyDataSorterTask that will sort the objects of MyData
 
 The standard way of getting data inside the task it to request the pointer to the TClonesArray from the FairRootManager instance.
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 inputArray = (TClonesArray*) rootManager->GetObject(“MyInputData”);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 When accessing the data obtained in the time based mode one shouldn’t access the data from different events, as the data distribution is chopped by the simulated event structure. The data have to be accessed in realistic time chunks. In FairRoot such data access is enabled using binary functors. Currently two functors are implemented:
 *StopTime - returns all the data smaller than the time parameter. It does not return data requested before.
 *TimeGap - returns all the data till a gap in the data time stream of a given length.
 
-~~~~~~~~~~~~~~~~~~~~~
+```C++
 BinaryFunctor* fFunctor  = new TimeGap(); // or StopTime();
 Double_t       parameter = 20.;           // in nanoseconds
 inputArray = (TClonesArray*) rootManager->GetData(“MyInputData”,fFunctor,parameter);
-~~~~~~~~~~~~~~~~~~~~~
+```
 
 
 In the figure the data yield from an example detector is shown as a function of StartTime. The ActiveTime = StopTime-StartTime for this data type is set to 100ns.
