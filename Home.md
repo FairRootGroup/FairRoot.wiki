@@ -7,4 +7,4 @@ The user can create simulated data and/or perform analysis with the same framewo
 
 ## Getting started
 
-Follow the [*Getting started*](../Project template) series if you are new to the FairRoot framework.
+Follow the [*Getting started*](Project template) series if you are new to the FairRoot framework.
