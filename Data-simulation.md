@@ -1,4 +1,6 @@
-# Simulation
+# Getting Started
+
+## 2. Data Simulation
 
 The particle transport through the detector model is managed by the [`FairRunSim`][1] class. 
 Traditionally, this stage is referred to as “Monte Carlo simulation” or “particle transport”.
@@ -87,3 +89,5 @@ One may add several particle generators to [`FairRunSim`][5]. Several generators
 [13]: http://fairrootgroup.github.io/FairRoot/d3/d61/classFairStack.html
 [14]: http://fairrootgroup.github.io/FairRoot/d6/d1f/classFairPrimaryGenerator.html
 [16]: http://fairrootgroup.github.io/FairRoot/db/dce/classFairShieldGenerator.html
+
+&#8618; Next step: [3. Data analysis](Data analysis)
