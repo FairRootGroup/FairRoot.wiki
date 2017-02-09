@@ -1,4 +1,6 @@
-## Using the Project template
+# Getting started
+
+## 1. Using the Project template
 
 FairRoot deliver meanwhile a project template that can be used as a starting point for anybody who would like to build simulation and reconstruction on FairRoot.  The project Template is in the [FairRoot/template/project_template](https://github.com/FairRootGroup/FairRoot/tree/dev/templates/project_template) directory
 
@@ -58,7 +60,7 @@ The template demonstrate and implement the following:
 
 3. Install the template: 
 
-   you need to copy the  [project template] (https://github.com/FairRootGroup/FairRoot/tree/dev/templates/project_template)to you own directory  
+   you need to copy the  [project template](https://github.com/FairRootGroup/FairRoot/tree/dev/templates/project_template) to you own directory  
 
     ```bash
     # Set the shell variable FAIRROOTPATH to the FairRoot installation directory
@@ -98,3 +100,5 @@ The template demonstrate and implement the following:
     // Increase the "Current Event" to >0 to see the events
     root [1] .q
     ```
+
+&#8618; Next step: [2. Data simulation](Data simulation)
