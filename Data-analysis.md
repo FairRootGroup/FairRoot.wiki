@@ -1,6 +1,6 @@
 # Getting Started
 
-## 4. Data analysis
+## 3. Data analysis
 
 The FairRunAna class allows data analysis in the FairRoot. 
 The input to the FairRunAna class is usually a root file with the tree (named “cbmsim”) that contains events with arrays of data to be analyzed.
@@ -81,4 +81,4 @@ fRunAna->SetOutput(“outputMixed”);
 fRunAna->RunMixed(firstEventToAnalyze,lastEventToAnalyze)
 ```
 
-&#8618; [Back to home](Home)
+&#8618; Next step: [4. Time based simulation](Time based simulation)
