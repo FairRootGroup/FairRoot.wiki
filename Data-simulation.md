@@ -1,6 +1,6 @@
 # Simulation
 
-The particle transport through the detector model is managed by the FairRunSim class. 
+The particle transport through the detector model is managed by the [FairRunSim][1] class. 
 Traditionally, this stage is referred to as “Monte Carlo simulation” or “particle transport”.
 
 The transport engine is operated via the Virtual Monte Carlo (TVirtualMC) of ROOT. Currently Geant3 and Geant4 are supported. They have to be set:
@@ -10,7 +10,7 @@ FairRunSim *fRun = new FairRunSim();
 fRun->SetName(“TGeant3”); // or “TGeant4”
 ```
 
-The detector description is provided to FairRunSim via experiment-specific classes deriving from FairModule (for passive elements like cave, magnets, pipes, etc.) or from FairDetector (for active detectors). Magnetic field used in the simulations may be set through classes deriving from FairField:
+The detector description is provided to [FairRunSim][1] via experiment-specific classes deriving from [FairModule][2] (for passive elements like cave, magnets, pipes, etc.) or from FairDetector (for active detectors). Magnetic field used in the simulations may be set through classes deriving from FairField:
 
 ```C++
 fRun->SetMaterials(MediaFile.Data());
@@ -72,3 +72,6 @@ One may add several particle generators to FairRunSim. Several generators are pa
 * FairPlutoGenerator reads the PLUTO output file (ROOT format) and inserts the tracks into the FairStack via the FairPrimaryGenerator.
 * FairPlutoReactionGenerator inserts an inline PReaction and thus connects Pluto with the FairPrimaryGenerator.
 * FairShieldGenerator is similar to the FairAsciiGenerator. It uses the ASCII output of the SHIELD code as input for simulation. The format of the event header is: event nr., number of particles, beam momentum, impact parameter; followed by a line for each particle of the format: PID; A; Z; px; py; pz. The PID must be given as for GEANT3. For ions, it is 1000. The total momentum is required, not momentum per nucleon.
+
+[1]: http://fairrootgroup.github.io/FairRoot/dd/dbc/classFairRunSim.html
+[2]: http://fairrootgroup.github.io/FairRoot/d4/d06/classFairModule.html
