@@ -5,59 +5,59 @@ Traditionally, this stage is referred to as “Monte Carlo simulation” or “p
 
 The transport engine is operated via the Virtual Monte Carlo (TVirtualMC) of ROOT. Currently Geant3 and Geant4 are supported. They have to be set:
 
-~~~~~~~~~~~~~~~~~~~~~
-  FairRunSim *fRun = new FairRunSim();
-  fRun->SetName(“TGeant3”); // or “TGeant4”
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+FairRunSim *fRun = new FairRunSim();
+fRun->SetName(“TGeant3”); // or “TGeant4”
+```
 
 The detector description is provided to FairRunSim via experiment-specific classes deriving from FairModule (for passive elements like cave, magnets, pipes, etc.) or from FairDetector (for active detectors). Magnetic field used in the simulations may be set through classes deriving from FairField:
 
-~~~~~~~~~~~~~~~~~~~~~
-  fRun->SetMaterials(MediaFile.Data());
-  FairModule *Cave= new MyCave("CAVE");
-  Cave->SetGeometryFileName("mycave.geo");
-  fRun->AddModule(Cave); 
-  FairModule *Magnet= new MyMagnet("MAGNET");
-  Magnet->SetGeometryFileName("MyMagnet.root");
-  fRun->AddModule(Magnet);
-  FairDetector *Detector = new MyDetector(“DET”);
-  Detector->SetGeometryFileName(“MyDetector.root”);
-  fRun->AddModule(Detector);
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+fRun->SetMaterials(MediaFile.Data());
+FairModule *Cave= new MyCave("CAVE");
+Cave->SetGeometryFileName("mycave.geo");
+fRun->AddModule(Cave); 
+FairModule *Magnet= new MyMagnet("MAGNET");
+Magnet->SetGeometryFileName("MyMagnet.root");
+fRun->AddModule(Magnet);
+FairDetector *Detector = new MyDetector(“DET”);
+Detector->SetGeometryFileName(“MyDetector.root”);
+fRun->AddModule(Detector);
+```
 
 Magnetic field used in the simulations may be set through classes deriving from FairField:
 
-~~~~~~~~~~~~~~~~~~~~~
-  FairField *fField= new MyField("AUTO");
-  fRun->SetField(fField);
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+FairField *fField= new MyField("AUTO");
+fRun->SetField(fField);
+```
 
 For each simulation run a set of parameters is stored for later reconstruction:
 
-~~~~~~~~~~~~~~~~~~~~~
-  FairRuntimeDb *rtdb=fRun->GetRuntimeDb();
-  FairParRootFileIo* output=new FairParRootFileIo(kTRUE);
-  output->open(ParOutputFile.Data());
-  rtdb->setOutput(output);
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+FairRuntimeDb *rtdb=fRun->GetRuntimeDb();
+FairParRootFileIo* output=new FairParRootFileIo(kTRUE);
+output->open(ParOutputFile.Data());
+rtdb->setOutput(output);
+```
 
 These parameters are typically saved in a separate file at the end of the simulation macro: 
 
-~~~~~~~~~~~~~~~~~~~~~
-  rtdb->saveOutput();
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+rtdb->saveOutput();
+```
 
 The radiation length analysis may be performed after enabling registration of the radiation losses in all of the geometry:
 
-~~~~~~~~~~~~~~~~~~~~~
-  fRun->SetRadLenRegister(kTRUE);
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+fRun->SetRadLenRegister(kTRUE);
+```
 
 For the visualisation purposes (event display), it is possible to store the information about particle trajectories:
 
-~~~~~~~~~~~~~~~~~~~~~
-  fRun->SetStoreTraj(kTRUE);
-~~~~~~~~~~~~~~~~~~~~~
+```C++
+fRun->SetStoreTraj(kTRUE);
+```
 
 The input to the class is provided by the particle generator. 
 There are several particle generators implemented in FairRoot, however it is possible to develop additional generators - 
