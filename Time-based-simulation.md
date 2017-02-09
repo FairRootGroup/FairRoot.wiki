@@ -1,4 +1,6 @@
-# Time based simulation
+# Getting started
+
+## 4. Time based simulation
 
 In order to simulate the constant data stream from the detector, time based simulation concept has been introduced to FairRoot. 
 This step is usually performed during digitisation of data from individual detectors. 
@@ -58,3 +60,5 @@ Event based digitization. The colour coding in the top panel is representing the
 Time based digitization. The middle panel shows the data structure as read directly from the tree with the digitised data (that shouldn’t be done). Different colours represented data stored in different tree entries. The data is often chopped in the middle of the original event’s distribution. It should also be noted that the colour changes (the tree entries boundaries) coincide with the original (EventStartTime-100ns), where the 100ns comes from the detector’s data ActiveTime.
 
 TimeGap(20ns). The bottom panel presents the data retrieved with the BinaryFunctor* fFunctor = new TimeGap(); set to 20ns. The data slices, that the analysis tasks will be working on, are presented in different colours. As requested, these data slices are defined by gaps in the data stream with a length of 20ns or longer. Comparing with the simulated event structure (top panel) one can see, that the time slices do not correspond directly to the original events: quite often they enclose data from several events (like the “green” time slice around t=3600ns composed of data from 7 simulated events) and sometimes the data from one event is distributed over several time slices (like the “red” event around t~3900ns distributed over 2 time slices).
+
+&#8618; [Back to home](Home)
